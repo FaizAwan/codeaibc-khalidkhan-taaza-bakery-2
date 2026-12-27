@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taaza Bakery — Sample</title><meta name="description" content="Taaza Bakery sample website — cake configurator live qeemat ke saath.">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:'Segoe UI',Verdana,sans-serif;background:#fff8ec;color:#4a2c14;overflow-x:hidden}
+.sample{background:#92400e;color:#fde68a;text-align:center;padding:8px;font-size:13px;font-weight:800}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:13px 5vw;background:#fff8ecf0;backdrop-filter:blur(8px);border-bottom:3px dashed #d97706}
+.logo{font-family:Georgia,serif;font-size:27px;color:#92400e}.logo b{color:#d97706}
+.navbtn{background:#b45309;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:800;min-height:48px}
+.hero{position:relative;padding:70px 5vw 92px;background:radial-gradient(640px 360px at 88% 0%,#fcd34d88,transparent),linear-gradient(155deg,#fef3c7,#fff8ec 60%);overflow:hidden}
+.heroGrid{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+@media(max-width:820px){.heroGrid{grid-template-columns:1fr}}
+.hero h1{font-family:Georgia,serif;font-size:clamp(42px,9vw,78px);line-height:1.04;color:#78350f}.hero h1 em{color:#d97706}
+.hero p{color:#7c5a36;font-size:17px;line-height:1.7;margin:16px 0 24px;max-width:490px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}.chip{background:#fff;border:2px solid #fcd34d;color:#92400e;font-weight:800;padding:10px 16px;border-radius:999px;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(-2deg)}}
+.cakeStage{position:relative;text-align:center}
+.bigCake{font-size:clamp(130px,30vw,215px);line-height:1;animation:bob 4.6s ease-in-out infinite;filter:drop-shadow(0 28px 30px #92400e33)}
+.plateShadow{width:70%;height:26px;background:radial-gradient(ellipse,#92400e33,transparent 70%);margin:4px auto 0;border-radius:50%}
+.orbit{position:absolute;font-size:42px;animation:orbit 9s linear infinite}
+@keyframes orbit{from{transform:rotate(0) translateX(min(150px,32vw)) rotate(0)}to{transform:rotate(360deg) translateX(min(150px,32vw)) rotate(-360deg)}}
+.scallop{height:26px;background:radial-gradient(circle at 13px -4px,transparent 15px,#fff8ec 16px);background-size:26px 26px;margin-top:-24px;position:relative}
+section{padding:58px 5vw;max-width:1120px;margin:auto}h2{font-family:Georgia,serif;font-size:clamp(32px,6.5vw,50px);color:#78350f;text-align:center}h2 em{color:#d97706}
+.sub{text-align:center;color:#8a6a44;margin:9px auto 30px;max-width:620px;line-height:1.65}
+.reveal{opacity:0;transform:translateY(26px);transition:.65s}.reveal.on{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.stage{background:radial-gradient(circle at 50% 36%,#fff,#fef3c7);border:2.5px solid #fcd34d;border-radius:26px;display:grid;place-items:center;padding:34px;min-height:370px;position:relative}
+#cakeArt{font-size:120px;line-height:1;transition:.4s;filter:drop-shadow(0 20px 24px #92400e2e)}
+.stage .tag{position:absolute;bottom:16px;background:#92400e;color:#fde68a;padding:9px 17px;border-radius:999px;font-weight:800;font-size:14px;text-align:center;max-width:92%}
+.card{background:#fff;border:2px solid #fde68a;border-radius:22px;padding:26px;box-shadow:0 14px 32px #92400e14}
+label{display:block;font-weight:800;font-size:14px;color:#92400e;margin:16px 0 8px}
+.seg{display:flex;gap:9px;flex-wrap:wrap}
+.seg button{flex:1;min-width:98px;padding:14px 8px;border-radius:13px;border:2.5px solid #fcd34d;background:#fffdf6;cursor:pointer;font-weight:800;color:#7c5a36;min-height:54px;font-family:inherit;transition:.25s}
+.seg button.on{background:linear-gradient(135deg,#f59e0b,#b45309);color:#fff;border-color:#b45309;transform:translateY(-2px)}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.extra{display:flex;gap:9px;align-items:center;background:#fffdf6;border:2.5px solid #fde68a;border-radius:13px;padding:13px;cursor:pointer;font-weight:700;font-size:14.5px;min-height:54px}
+.extra input{width:22px;height:22px;accent-color:#d97706;flex:none}
+.livePrice{text-align:center;background:#78350f;color:#fde68a;border-radius:16px;padding:19px;margin-top:20px}
+.livePrice b{font-size:clamp(30px,7vw,42px);display:block;color:#fcd34d}.livePrice small{color:#e7c99a;line-height:1.5}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:18px;perspective:900px}
+.dish{background:#fff;border:2px solid #fde68a;border-radius:20px;padding:23px;text-align:center;transition:.32s;cursor:pointer;width:100%;font-family:inherit;color:inherit}
+.dish:hover{transform:translateY(-8px) rotateX(4deg);box-shadow:0 18px 36px #92400e1f}.dish.sel{border-color:#d97706;outline:3px dashed #f59e0b;outline-offset:3px}
+.dish .emo{font-size:56px}.dish h3{font-family:Georgia,serif;font-size:21px;margin:9px 0 4px}.dish p{color:#8a6a44;font-size:14px;line-height:1.55}.dish b{color:#b45309;font-size:19px;display:block;margin-top:10px}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;padding:14px;border:2px solid #fcd34d;border-radius:12px;font-size:16px;min-height:52px;background:#fffdf8}
+.slip{background:#fffdf4;border:2.5px dashed #d97706;border-radius:15px;padding:25px;font-family:'Courier New',monospace;transform:rotate(-.9deg);box-shadow:0 18px 40px #92400e20}
+.slip h3{text-align:center;color:#92400e}.slip hr{border:0;border-top:2px dashed #f59e0b;margin:11px 0}
+.tot{font-size:21px;font-weight:800;display:flex;justify-content:space-between;color:#92400e}
+.btn{display:block;width:100%;background:#25d366;color:#062b14;font-weight:800;font-size:18px;padding:17px;border:0;border-radius:14px;cursor:pointer;margin-top:16px;min-height:57px}
+footer{background:#78350f;color:#fde68a;text-align:center;padding:33px 5vw;line-height:1.85}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<div class="sample">SAMPLE WEBSITE — Qeematein sample hain, bakery se confirm karein</div>
+<nav><div class="logo">Taaza <b>Bakery</b> 🧁</div><a class="navbtn" href="#cake">Cake Banayein</a></nav>
+<header class="hero"><div class="heroGrid"><div>
+<h1>Taaza khushboo,<br><em>har subah</em> nayi</h1>
+<p>Sample bakery — cake, pastry, biscuit aur garam bread. Apna cake khud design karein, qeemat live dekhein.</p>
+<div class="chips"><span class="chip">🎂 Custom Cake</span><span class="chip" style="animation-delay:.7s">🥐 Garam Croissant</span><span class="chip" style="animation-delay:1.3s">🍪 Desi Biscuit</span></div></div>
+<div class="cakeStage"><span class="orbit" style="left:50%;top:44%">🍓</span><span class="orbit" style="left:50%;top:44%;animation-delay:-3s">🍫</span><span class="orbit" style="left:50%;top:44%;animation-delay:-6s">🫐</span>
+<div class="bigCake">🎂</div><div class="plateShadow"></div></div>
+</div></header><div class="scallop"></div>
+<section id="cake" class="reveal"><h2>Cake <em>Configurator</em> 🎂</h2><p class="sub">Size, flavour aur extra chunein — cake aur qeemat dono live badlenge. (Sample qeematein)</p>
+<div class="grid"><div class="stage"><div id="cakeArt">🎂</div><span class="tag" id="cakeTag"></span></div>
+<div class="card">
+<label>Size</label><div class="seg" id="sizeSeg"></div>
+<label>Flavour</label><div class="seg" id="flavSeg"></div>
+<label>Extra cheezein</label><div class="extras" id="extras"></div>
+<div class="livePrice"><small>CAKE KI QEEMAT (SAMPLE)</small><b id="livePrice">Rs 0</b><small id="priceNote"></small></div>
+</div></div></section>
+<section class="reveal"><h2>Bakery <em>Menu</em></h2><p class="sub">Koi cheez tap karein — order slip mein jud jayegi.</p><div class="menu" id="menu"></div></section>
+<section id="order" class="reveal"><h2>Order <em>Slip</em></h2><p class="sub">Payment: Cash / JazzCash / Easypaisa — custom cake par advance bakery se confirm karein.</p>
+<div class="grid"><form class="card" id="form">
+<label>Aapka naam</label><input type="text" id="fName" required placeholder="Maslan: Hassan Javed">
+<label>Mobile</label><input type="tel" id="fPhone" inputmode="tel" required placeholder="03xx xxxxxxx">
+<label>Kab chahiye?</label><input type="date" id="fDate">
+<label>Cake par kya likhna hai?</label><textarea id="fNote" rows="2" placeholder="Happy Birthday Ali!"></textarea>
+<button class="btn" type="submit">WhatsApp Par Order Bhejein</button></form>
+<div class="slip"><h3>🧁 TAAZA BAKERY 🧁</h3><hr><div id="slipBody"></div><hr><div class="tot"><span>Total</span><span id="slipTotal">Rs 0</span></div><p style="text-align:center;margin-top:8px">Sample slip</p></div>
+</div></section>
+<footer>Taaza Bakery (Sample) • Rozana 7 AM – 11 PM (sample timing)<br>Order WhatsApp: 0305 8545286</footer>
+<script>
+/* ===== CLIENT SETTINGS / CONFIG — naam, number, cake/menu qeematein sirf yahan badlein ===== */
+const CONFIG={businessName:"Taaza Bakery",whatsapp:"923058545286",
+sizes:[{name:"1 Pound",price:1400,scale:.8},{name:"2 Pound",price:2600,scale:1},{name:"3 Pound",price:3800,scale:1.18},{name:"5 Pound",price:6000,scale:1.38}],
+flavours:[{name:"Chocolate",emo:"🍫",extra:0},{name:"Vanilla",emo:"🍦",extra:0},{name:"Red Velvet",emo:"❤️",extra:400},{name:"Pineapple",emo:"🍍",extra:300}],
+extras:[{name:"Photo Print",price:600},{name:"Fresh Fruit",price:800},{name:"Chocolate Drip",price:500},{name:"Candles + Topper",price:350}],
+services:[{name:"Chicken Patties (6)",emo:"🥟",desc:"Garam, khasta patties",price:720},{name:"Cream Pastry (4)",emo:"🍰",desc:"Chocolate aur vanilla mix",price:800},{name:"Desi Biscuit 500g",emo:"🍪",desc:"Zeera aur til walay",price:550},{name:"Garlic Bread",emo:"🥖",desc:"Taza baked loaf",price:380}]};
+/* ===== CONFIG khatam ===== */
+const $=id=>document.getElementById(id),rs=n=>"Rs "+n.toLocaleString("en-PK");
+let size=1,flav=0,menuSel=null;
+$("sizeSeg").innerHTML=CONFIG.sizes.map((s,i)=>`<button type="button" data-i="${i}" class="${i===size?'on':''}">${s.name}<br><small>${rs(s.price)}</small></button>`).join("");
+$("flavSeg").innerHTML=CONFIG.flavours.map((f,i)=>`<button type="button" data-i="${i}" class="${i===flav?'on':''}">${f.emo} ${f.name}${f.extra?"<br><small>+"+rs(f.extra)+"</small>":""}</button>`).join("");
+$("extras").innerHTML=CONFIG.extras.map((x,i)=>`<label class="extra"><input type="checkbox" data-i="${i}"> ${x.name} <b>+${rs(x.price)}</b></label>`).join("");
+function calc(){const s=CONFIG.sizes[size],f=CONFIG.flavours[flav];let ex=0;const exNames=[];
+document.querySelectorAll("#extras input:checked").forEach(c=>{const x=CONFIG.extras[+c.dataset.i];ex+=x.price;exNames.push(x.name)});
+const total=s.price+f.extra+ex;
+$("livePrice").textContent=rs(total);
+$("priceNote").textContent=`${s.name} ${rs(s.price)} + flavour ${rs(f.extra)} + extra ${rs(ex)} (sample)`;
+$("cakeArt").style.transform=`scale(${s.scale})`;
+$("cakeTag").textContent=`${f.emo} ${f.name} • ${s.name}`+(exNames.length?" • "+exNames.join(", "):"");
+return total;}
+function seg(id,fn){$(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{$(id).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));fn(+b.dataset.i);slip()})}
+seg("sizeSeg",i=>size=i);seg("flavSeg",i=>flav=i);
+document.querySelectorAll("#extras input").forEach(c=>c.addEventListener("change",slip));
+$("menu").innerHTML=CONFIG.services.map((s,i)=>`<button type="button" class="dish" data-i="${i}"><div class="emo">${s.emo}</div><h3>${s.name}</h3><p>${s.desc}</p><b>${rs(s.price)}</b></button>`).join("");
+document.querySelectorAll(".dish").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;menuSel=(menuSel===i?null:i);document.querySelectorAll(".dish").forEach((x,j)=>x.classList.toggle("sel",j===menuSel));slip();if(menuSel!==null)document.getElementById("order").scrollIntoView({behavior:"smooth"})});
+function slip(){const cake=calc();const item=menuSel!==null?CONFIG.services[menuSel]:null;const total=cake+(item?item.price:0);
+$("slipBody").innerHTML=`Naam: ${$("fName").value||"—"}<br>Mobile: ${$("fPhone").value||"—"}<br>Cake: ${$("cakeTag").textContent}<br>Cake qeemat: ${rs(cake)}`+(item?`<br>Menu: ${item.name} — ${rs(item.price)}`:"")+`<br>Kab chahiye: ${$("fDate").value||"—"}`;
+$("slipTotal").textContent=rs(total);return total;}
+["fName","fPhone","fDate"].forEach(id=>$(id).addEventListener("input",slip));slip();
+$("form").onsubmit=e=>{e.preventDefault();const total=slip();const item=menuSel!==null?CONFIG.services[menuSel]:null;
+const msg=`Assalam-o-Alaikum! ${CONFIG.businessName} order:%0A• Naam: ${encodeURIComponent($("fName").value)}%0A• Mobile: ${encodeURIComponent($("fPhone").value)}%0A• Cake: ${encodeURIComponent($("cakeTag").textContent)}%0A`+(item?`• Menu: ${encodeURIComponent(item.name)} (${rs(item.price)})%0A`:"")+`• Total: ${rs(total)} (sample)%0A• Kab chahiye: ${$("fDate").value||"-"}%0A• Cake par likhna: ${encodeURIComponent($("fNote").value||"-")}`;
+window.open(`https://wa.me/${CONFIG.whatsapp}?text=${msg}`,"_blank")};
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("on")),{threshold:.1});document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script></body></html>
